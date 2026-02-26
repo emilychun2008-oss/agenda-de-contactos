@@ -1,0 +1,95 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agenda de Contactos</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div>
+        <p class="kicker">Guatemala · Agenda de contactos</p>
+        <h1>Agenda de Contactos</h1>
+        <p class="sub">Crea, edita y elimina contactos con campos completos y validación básica.</p>
+      </div>
+      <button id="themeToggle" class="btn ghost" type="button" aria-pressed="false">Modo oscuro</button>
+    </header>
+
+    <section class="panel">
+      <h2>Nuevo contacto / Edición</h2>
+      <form id="contactForm" novalidate>
+        <input type="hidden" id="editIndex" value="" />
+        <div class="grid">
+          <label>Nombre
+            <input id="firstName" type="text" placeholder="Juan" required />
+          </label>
+          <label>Apellido
+            <input id="lastName" type="text" placeholder="Pérez" required />
+          </label>
+          <label>Teléfono (8 dígitos)
+            <input id="phone" type="tel" inputmode="numeric" pattern="^\d{8}$" placeholder="12345678" required />
+          </label>
+          <label>Correo
+            <input id="email" type="email" placeholder="juan@correo.com" required />
+          </label>
+          <label>Empresa
+            <input id="company" type="text" placeholder="Empresa S.A." required />
+          </label>
+          <label>Puesto
+            <input id="position" type="text" placeholder="Analista" required />
+          </label>
+          <label>Departamento
+            <input id="department" type="text" placeholder="Ventas" required />
+          </label>
+          <label>Ciudad
+            <input id="city" type="text" placeholder="Guatemala" required />
+          </label>
+          <label>Dirección
+            <input id="address" type="text" placeholder="Zona 10, calle 1" required />
+          </label>
+          <label>Notas
+            <input id="notes" type="text" placeholder="Contacto clave" required />
+          </label>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit">Guardar contacto</button>
+          <button id="resetBtn" class="btn ghost" type="button">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Listado</h2>
+        <input id="search" type="search" placeholder="Buscar por nombre, empresa o teléfono" />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Teléfono</th>
+              <th>Correo</th>
+              <th>Empresa</th>
+              <th>Puesto</th>
+              <th>Departamento</th>
+              <th>Ciudad</th>
+              <th>Dirección</th>
+              <th>Notas</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="contactList"></tbody>
+        </table>
+      </div>
+      <p id="emptyState" class="muted">No hay contactos aún.</p>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="app.js"></script>
+</body>
+</html>
